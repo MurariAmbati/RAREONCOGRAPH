@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RareOncoGraph – Knowledge-graph-driven rare cancer analog discovery" />
+    <title>RareOncoGraph</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Critical inline – prevent FOUC */
+      html { background: #ffffff; color: #171717; }
+      #root { min-height: 100vh; }
+      .app-loader{display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:1rem}
+      .app-loader .ring{width:48px;height:48px;border:3px solid rgba(0,0,0,.08);border-top-color:#171717;border-radius:50%;animation:spin .8s linear infinite}
+      @keyframes spin{to{transform:rotate(360deg)}}
+    </style>
+  </head>
+  <body class="bg-white text-neutral-900 antialiased">
+    <div id="root">
+      <div class="app-loader">
+        <div class="ring"></div>
+        <p style="font-family:Inter,sans-serif;font-size:14px;opacity:.7">Loading RareOncoGraph&hellip;</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

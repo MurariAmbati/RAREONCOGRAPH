@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── base resets ─────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-neutral-200;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-neutral-900 font-sans;
+  }
+
+  /* Minimal scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-400;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d4d4d4 transparent;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-neutral-900 ring-offset-2 ring-offset-white;
+  }
+}
+
+/* ── component layer ─────────────────────────────────────── */
+@layer components {
+  .card {
+    @apply bg-white border border-neutral-200 rounded-lg p-5;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  .card-hover {
+    @apply card transition-all duration-150 hover:border-neutral-400 cursor-pointer;
+    &:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2
+           bg-neutral-900 hover:bg-neutral-800 active:bg-black
+           text-white font-medium text-sm rounded-md
+           transition-colors duration-150
+           disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2
+           bg-white hover:bg-neutral-50 active:bg-neutral-100
+           text-neutral-900 font-medium text-sm rounded-md border border-neutral-300
+           transition-colors duration-150
+           disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-1.5
+           hover:bg-neutral-100 text-neutral-600 hover:text-neutral-900
+           text-sm rounded-md transition-colors duration-150;
+  }
+
+  .input-field {
+    @apply w-full bg-white border border-neutral-300 rounded-md px-3 py-2
+           text-sm text-neutral-900 placeholder-neutral-400
+           focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900
+           transition-colors duration-150;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           text-xxs font-semibold uppercase tracking-wide;
+  }
+
+  /* Evidence tier badges — monochrome */
+  .badge-tier-i   { @apply bg-neutral-900 text-white; }
+  .badge-tier-ii  { @apply bg-neutral-700 text-white; }
+  .badge-tier-iii { @apply bg-neutral-400 text-white; }
+  .badge-tier-iv  { @apply bg-neutral-200 text-neutral-600; }
+
+  /* Section headings */
+  .section-title {
+    @apply text-base font-semibold text-neutral-900 tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-sm text-neutral-500;
+  }
+
+  /* Panel surfaces */
+  .panel {
+    @apply bg-white border border-neutral-200 rounded-lg overflow-hidden;
+  }
+
+  /* Table styles */
+  .data-table {
+    @apply w-full text-sm text-left;
+  }
+  .data-table thead th {
+    @apply px-4 py-3 text-xxs font-semibold uppercase tracking-wider text-neutral-500
+           bg-neutral-50 border-b border-neutral-200;
+  }
+  .data-table tbody td {
+    @apply px-4 py-3 border-b border-neutral-100;
+  }
+  .data-table tbody tr {
+    @apply hover:bg-neutral-50 transition-colors duration-100;
+  }
+
+  /* Tab navigation */
+  .tab-active {
+    @apply text-neutral-900 border-b-2 border-neutral-900;
+  }
+  .tab-inactive {
+    @apply text-neutral-400 hover:text-neutral-700 border-b-2 border-transparent;
+  }
+}
+
+/* ── utility layer ───────────────────────────────────────── */
+@layer utilities {
+  .animate-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .graph-canvas {
+    @apply absolute inset-0 w-full h-full;
+  }
+}

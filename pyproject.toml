@@ -1,0 +1,174 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel>=0.41.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rareoncograph"
+version = "0.1.0"
+description = "Open Graph-Based Rare-Cancer Reasoning Engine for Transfer Learning, Literature Grounding, and Low-Data Precision Oncology"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+    {name = "RareOncoGraph Team"}
+]
+keywords = [
+    "rare-cancer", "knowledge-graph", "transfer-learning",
+    "precision-oncology", "graph-neural-networks", "biomedical-nlp",
+    "pediatric-cancer", "evidence-grounding"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    # Core
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.25.0",
+    "aiohttp>=3.9.0",
+    "tenacity>=8.2.0",
+    "orjson>=3.9.0",
+    "rich>=13.7.0",
+    "click>=8.1.0",
+    "tqdm>=4.66.0",
+
+    # Graph
+    "neo4j>=5.15.0",
+    "networkx>=3.2.0",
+    "torch>=2.1.0",
+    "torch-geometric>=2.4.0",
+    "torch-scatter>=2.1.0",
+    "torch-sparse>=0.6.0",
+
+    # Data & ML
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "scipy>=1.11.0",
+    "scikit-learn>=1.3.0",
+    "polars>=0.20.0",
+
+    # NLP & Embeddings
+    "transformers>=4.36.0",
+    "sentence-transformers>=2.2.0",
+    "tokenizers>=0.15.0",
+
+    # API
+    "fastapi>=0.108.0",
+    "uvicorn[standard]>=0.25.0",
+    "websockets>=12.0",
+    "python-multipart>=0.0.6",
+
+    # Bio
+    "biopython>=1.82",
+    "pyobo>=0.10.0",
+
+    # Caching & Storage
+    "diskcache>=5.6.0",
+    "redis>=5.0.0",
+    "sqlalchemy>=2.0.0",
+    "alembic>=1.13.0",
+
+    # Serialization
+    "pyarrow>=14.0.0",
+    "lxml>=4.9.0",
+
+    # Visualization
+    "plotly>=5.18.0",
+    "matplotlib>=3.8.0",
+    "seaborn>=0.13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.12.0",
+    "pytest-xdist>=3.5.0",
+    "hypothesis>=6.92.0",
+    "mypy>=1.8.0",
+    "ruff>=0.1.9",
+    "black>=23.12.0",
+    "pre-commit>=3.6.0",
+    "factory-boy>=3.3.0",
+    "faker>=22.0.0",
+    "responses>=0.24.0",
+    "httpx-mock>=0.7.0",
+]
+docs = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.5.0",
+    "mkdocstrings[python]>=0.24.0",
+]
+
+[project.scripts]
+rareoncograph = "rareoncograph.cli:main"
+rog-build = "scripts.build_graph:main"
+rog-train = "scripts.train_model:main"
+rog-bench = "scripts.run_benchmarks:main"
+
+[project.urls]
+Homepage = "https://github.com/rareoncograph/rareoncograph"
+Documentation = "https://rareoncograph.readthedocs.io"
+Repository = "https://github.com/rareoncograph/rareoncograph"
+Issues = "https://github.com/rareoncograph/rareoncograph/issues"
+
+[tool.setuptools.packages.find]
+include = ["rareoncograph*", "config*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+select = [
+    "E", "W", "F", "I", "N", "UP", "YTT", "ANN", "ASYNC",
+    "S", "BLE", "FBT", "B", "A", "COM", "C4", "DTZ", "T10",
+    "EM", "EXE", "FA", "ISC", "ICN", "G", "INP", "PIE",
+    "T20", "PYI", "PT", "Q", "RSE", "RET", "SLF", "SLOT",
+    "SIM", "TID", "TCH", "INT", "ARG", "PTH", "TD",
+    "ERA", "PGH", "PL", "TRY", "FLY", "PERF", "RUF",
+]
+ignore = ["ANN101", "ANN102", "ANN401", "S101", "PLR0913", "TRY003"]
+
+[tool.ruff.isort]
+known-first-party = ["rareoncograph", "config"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["neo4j.*", "torch_geometric.*", "torch_scatter.*", "torch_sparse.*", "pyobo.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests requiring external services",
+    "gpu: marks tests requiring GPU",
+]
+addopts = "--strict-markers -v"
+
+[tool.coverage.run]
+source = ["rareoncograph"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
