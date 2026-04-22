@@ -3,43 +3,10 @@ import { useLocation, Link } from "react-router-dom";
 import { Bell, ChevronRight, User, LogOut, Settings } from "lucide-react";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import SearchBar from "@/components/common/SearchBar";
+import { breadcrumbLabelMap } from "@/config/navigation";
 import { useAppStore } from "@/store/appStore";
 
 /* ── breadcrumb helper ───────────────────────────────────── */
-
-const labelMap: Record<string, string> = {
-  "": "Dashboard",
-  cases: "Case Analysis",
-  constellation: "Constellation",
-  graph: "Graph Explorer",
-  evidence: "Evidence",
-  "disease-packs": "Disease Packs",
-  literature: "Literature",
-  benchmarks: "Benchmarks",
-  "digital-twin": "Digital Twin",
-  "drug-synergy": "Drug Synergy",
-  "variant-effect": "Variant Effect",
-  "causal-inference": "Causal Inference",
-  "transfer-analysis": "Transfer Analysis",
-  "immune-profile": "Immune Profile",
-  "multi-omics": "Multi-Omics",
-  pathways: "Pathway Explorer",
-  "temporal-evolution": "Temporal Evolution",
-  "single-cell": "Single Cell",
-  "spatial-transcriptomics": "Spatial Transcriptomics",
-  "clinical-trials": "Clinical Trials",
-  "ai-chat": "AI Chat",
-  "real-world-evidence": "Real-World Evidence",
-  "pediatric-oncology": "Pediatric Oncology",
-  "ontology-browser": "Ontology Browser",
-  "data-sources": "Data Sources",
-  "pipeline-monitor": "Pipelines",
-  "federated-learning": "Federated Learning",
-  "model-management": "Model Management",
-  settings: "Settings",
-  "audit-log": "Audit Log",
-  admin: "Admin Panel",
-};
 
 function Breadcrumbs() {
   const { pathname } = useLocation();
@@ -52,7 +19,7 @@ function Breadcrumbs() {
       </Link>
       {segments.map((seg, i) => {
         const path = "/" + segments.slice(0, i + 1).join("/");
-        const label = labelMap[seg] ?? seg;
+        const label = breadcrumbLabelMap[seg] ?? seg;
         const isLast = i === segments.length - 1;
         return (
           <React.Fragment key={path}>

@@ -2,40 +2,13 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Search,
-  LayoutDashboard,
   FlaskConical,
-  Globe,
-  Network,
   FileSearch,
-  Package,
   BookOpen,
-  BarChart3,
-  Settings,
-  Shield,
-  ClipboardList,
   ArrowRight,
   Command,
-  PersonStanding,
-  Pill,
-  Zap,
-  GitBranch,
-  ArrowRightLeft,
-  ShieldCheck,
-  Layers,
-  Route,
-  Microscope,
-  Grid3X3,
-  Clock,
-  MessageSquare,
-  Stethoscope,
-  Heart,
-  Baby,
-  Database,
-  Activity,
-  Server,
-  Brain,
-  TreePine,
 } from "lucide-react";
+import { NAV_ITEMS } from "@/config/navigation";
 import { useAppStore } from "@/store/appStore";
 
 interface PaletteItem {
@@ -63,49 +36,21 @@ export default function CommandPalette() {
 
   const items: PaletteItem[] = useMemo(
     () => [
-      /* ── navigation – core ─────────────────────── */
-      { id: "dash", label: "Dashboard", section: "Navigation", icon: LayoutDashboard, action: () => go("/"), keywords: "home overview" },
-      { id: "cases", label: "Case Analysis", section: "Navigation", icon: FlaskConical, action: () => go("/cases"), keywords: "patient molecular" },
-      { id: "constellation", label: "Constellation View", section: "Navigation", icon: Globe, action: () => go("/constellation"), keywords: "3d stars analog" },
-      { id: "graph", label: "Graph Explorer", section: "Navigation", icon: Network, action: () => go("/graph"), keywords: "knowledge network cytoscape" },
-      { id: "evidence", label: "Evidence Explorer", section: "Navigation", icon: FileSearch, action: () => go("/evidence"), keywords: "tier search" },
-      { id: "disease", label: "Disease Packs", section: "Navigation", icon: Package, action: () => go("/disease-packs"), keywords: "rare cancer pack" },
-      { id: "lit", label: "Literature Search", section: "Navigation", icon: BookOpen, action: () => go("/literature"), keywords: "pubmed paper publication" },
-      { id: "bench", label: "Benchmarks", section: "Navigation", icon: BarChart3, action: () => go("/benchmarks"), keywords: "accuracy metrics performance" },
-      /* ── navigation – analysis ──────────────────── */
-      { id: "digital-twin", label: "Digital Twin", section: "Analysis", icon: PersonStanding, action: () => go("/digital-twin"), keywords: "simulation virtual patient" },
-      { id: "drug-synergy", label: "Drug Synergy", section: "Analysis", icon: Pill, action: () => go("/drug-synergy"), keywords: "combination therapy bliss loewe" },
-      { id: "variant-effect", label: "Variant Effect", section: "Analysis", icon: Zap, action: () => go("/variant-effect"), keywords: "mutation vep pathogenicity" },
-      { id: "causal-inference", label: "Causal Inference", section: "Analysis", icon: GitBranch, action: () => go("/causal-inference"), keywords: "dag treatment effect" },
-      { id: "transfer", label: "Transfer Analysis", section: "Analysis", icon: ArrowRightLeft, action: () => go("/transfer-analysis"), keywords: "disease analog similarity" },
-      { id: "immune", label: "Immune Profile", section: "Analysis", icon: ShieldCheck, action: () => go("/immune-profile"), keywords: "tcr neoantigen microenvironment" },
-      { id: "omics", label: "Multi-Omics", section: "Analysis", icon: Layers, action: () => go("/multi-omics"), keywords: "mofa integration methylation" },
-      { id: "pathways", label: "Pathway Explorer", section: "Analysis", icon: Route, action: () => go("/pathways"), keywords: "wnt signaling" },
-      /* ── navigation – omics ─────────────────────── */
-      { id: "temporal", label: "Temporal Evolution", section: "Omics", icon: Clock, action: () => go("/temporal-evolution"), keywords: "ctdna clonal serial biopsy" },
-      { id: "singlecell", label: "Single Cell", section: "Omics", icon: Microscope, action: () => go("/single-cell"), keywords: "umap scRNA cell type" },
-      { id: "spatial", label: "Spatial Transcriptomics", section: "Omics", icon: Grid3X3, action: () => go("/spatial-transcriptomics"), keywords: "visium slide tissue" },
-      /* ── navigation – clinical ──────────────────── */
-      { id: "trials", label: "Clinical Trials", section: "Clinical", icon: Stethoscope, action: () => go("/clinical-trials"), keywords: "nct match eligibility" },
-      { id: "aichat", label: "AI Chat", section: "Clinical", icon: MessageSquare, action: () => go("/ai-chat"), keywords: "copilot llm assistant" },
-      { id: "rwe", label: "Real-World Evidence", section: "Clinical", icon: Heart, action: () => go("/real-world-evidence"), keywords: "registry survival synthetic" },
-      { id: "peds", label: "Pediatric Oncology", section: "Clinical", icon: Baby, action: () => go("/pediatric-oncology"), keywords: "children pediatric" },
-      /* ── navigation – platform ──────────────────── */
-      { id: "ontology", label: "Ontology Browser", section: "Platform", icon: TreePine, action: () => go("/ontology-browser"), keywords: "oncotree icd snomed" },
-      { id: "datasrc", label: "Data Sources", section: "Platform", icon: Database, action: () => go("/data-sources"), keywords: "civic oncoKB clinvar" },
-      { id: "pipelines", label: "Pipelines", section: "Platform", icon: Activity, action: () => go("/pipeline-monitor"), keywords: "workflow jobs status" },
-      { id: "fl", label: "Federated Learning", section: "Platform", icon: Server, action: () => go("/federated-learning"), keywords: "privacy institution training" },
-      { id: "models", label: "Model Management", section: "Platform", icon: Brain, action: () => go("/model-management"), keywords: "distillation quantization deploy" },
-      { id: "settings", label: "Settings", section: "Admin", icon: Settings, action: () => go("/settings"), keywords: "profile preferences" },
-      { id: "audit", label: "Audit Log", section: "Admin", icon: ClipboardList, action: () => go("/audit-log"), keywords: "activity history" },
-      { id: "admin", label: "Admin Panel", section: "Admin", icon: Shield, action: () => go("/admin"), keywords: "system users manage", role: ["admin"] },
+      ...NAV_ITEMS.map((item) => ({
+        id: item.id,
+        label: item.label,
+        section: item.section,
+        icon: item.icon,
+        action: () => go(item.to),
+        keywords: item.keywords,
+        role: item.role,
+      })),
       /* ── actions ─────────────────────────────────── */
       { id: "new-case", label: "New Case", section: "Actions", icon: FlaskConical, action: () => go("/cases?new=1"), keywords: "create patient" },
       { id: "search-evidence", label: "Search Evidence", section: "Actions", icon: FileSearch, action: () => go("/evidence"), keywords: "find query" },
       { id: "search-lit", label: "Search Literature", section: "Actions", icon: BookOpen, action: () => go("/literature"), keywords: "pubmed paper" },
     ],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [go]
   );
 
   /* ── filter by query + role ─────────────────────────── */

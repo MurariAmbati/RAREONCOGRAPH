@@ -82,7 +82,7 @@ export default function CaseAnalysis() {
       },
     };
     const created = await createCase.mutateAsync(payload);
-    navigate(`/case/${created.id}`);
+    navigate(`/cases/${created.id}`);
   };
 
   /* ── new case view (no caseId) ─────────────────────── */

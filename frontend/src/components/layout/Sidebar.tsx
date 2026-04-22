@@ -1,113 +1,13 @@
 import React from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
-  LayoutDashboard,
-  FlaskConical,
-  Globe,
-  Network,
-  FileSearch,
-  Package,
-  BookOpen,
-  BarChart3,
   ChevronLeft,
   ChevronRight,
   Dna,
   LogOut,
-  PersonStanding,
-  Pill,
-  Zap,
-  GitBranch,
-  ArrowRightLeft,
-  ShieldCheck,
-  Layers,
-  Route,
-  Microscope,
-  Grid3X3,
-  Clock,
-  MessageSquare,
-  Stethoscope,
-  Heart,
-  Baby,
-  Database,
-  Activity,
-  Server,
-  Brain,
-  Boxes,
-  Settings,
-  ClipboardList,
-  Shield,
-  TreePine,
 } from "lucide-react";
 import { useAppStore } from "@/store/appStore";
-
-interface NavSection {
-  title: string;
-  items: { to: string; icon: React.ElementType; label: string }[];
-}
-
-const navSections: NavSection[] = [
-  {
-    title: "Core",
-    items: [
-      { to: "/", icon: LayoutDashboard, label: "Dashboard" },
-      { to: "/cases", icon: FlaskConical, label: "Case Analysis" },
-      { to: "/constellation", icon: Globe, label: "Constellation" },
-      { to: "/graph", icon: Network, label: "Graph Explorer" },
-      { to: "/evidence", icon: FileSearch, label: "Evidence" },
-      { to: "/disease-packs", icon: Package, label: "Disease Packs" },
-      { to: "/literature", icon: BookOpen, label: "Literature" },
-      { to: "/benchmarks", icon: BarChart3, label: "Benchmarks" },
-    ],
-  },
-  {
-    title: "Analysis",
-    items: [
-      { to: "/digital-twin", icon: PersonStanding, label: "Digital Twin" },
-      { to: "/drug-synergy", icon: Pill, label: "Drug Synergy" },
-      { to: "/variant-effect", icon: Zap, label: "Variant Effect" },
-      { to: "/causal-inference", icon: GitBranch, label: "Causal Inference" },
-      { to: "/transfer-analysis", icon: ArrowRightLeft, label: "Transfer Analysis" },
-      { to: "/immune-profile", icon: ShieldCheck, label: "Immune Profile" },
-      { to: "/multi-omics", icon: Layers, label: "Multi-Omics" },
-      { to: "/pathways", icon: Route, label: "Pathway Explorer" },
-    ],
-  },
-  {
-    title: "Omics",
-    items: [
-      { to: "/temporal-evolution", icon: Clock, label: "Temporal Evolution" },
-      { to: "/single-cell", icon: Microscope, label: "Single Cell" },
-      { to: "/spatial-transcriptomics", icon: Grid3X3, label: "Spatial Tx" },
-    ],
-  },
-  {
-    title: "Clinical",
-    items: [
-      { to: "/clinical-trials", icon: Stethoscope, label: "Clinical Trials" },
-      { to: "/ai-chat", icon: MessageSquare, label: "AI Chat" },
-      { to: "/real-world-evidence", icon: Heart, label: "Real-World Evidence" },
-      { to: "/pediatric-oncology", icon: Baby, label: "Pediatric Oncology" },
-    ],
-  },
-  {
-    title: "Platform",
-    items: [
-      { to: "/ontology-browser", icon: TreePine, label: "Ontology Browser" },
-      { to: "/data-sources", icon: Database, label: "Data Sources" },
-      { to: "/pipeline-monitor", icon: Activity, label: "Pipelines" },
-      { to: "/federated-learning", icon: Server, label: "Federated Learning" },
-      { to: "/model-management", icon: Brain, label: "Model Mgmt" },
-    ],
-  },
-  {
-    title: "Admin",
-    items: [
-      { to: "/settings", icon: Settings, label: "Settings" },
-      { to: "/audit-log", icon: ClipboardList, label: "Audit Log" },
-      { to: "/admin", icon: Shield, label: "Admin Panel" },
-    ],
-  },
-];
+import { NAV_SECTIONS } from "@/config/navigation";
 
 export default function Sidebar() {
   const { sidebarOpen, toggleSidebar, logout, user } = useAppStore();
@@ -134,7 +34,7 @@ export default function Sidebar() {
 
       {/* ── navigation links ─────────────────────────── */}
       <nav className="flex-1 overflow-y-auto py-2 no-scrollbar">
-        {navSections.map((section) => (
+        {NAV_SECTIONS.map((section) => (
           <div key={section.title} className="mb-1">
             {sidebarOpen && (
               <p className="px-5 pt-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
